@@ -15,6 +15,16 @@ It wraps the `claude` CLI (read-only) and gives you a browser UI to:
 - **Search** past prompts across all projects.
 - **Export** any session as Markdown.
 
+## Screenshots
+
+Projects and their separate, per-project conversation histories:
+
+![Claude Harness projects and conversations](screenshots/overview.png)
+
+Reading a full conversation — markdown, model + token usage, and collapsible tool-call cards:
+
+![Claude Harness transcript](screenshots/transcript.png)
+
 ## Quick start
 
 ```bash

@@ -137,6 +137,8 @@
     const res = await fetch('/api/projects/' + encodeURIComponent(p.claudeDir) + '/sessions');
     state.sessions = await res.json();
     renderSessions();
+    $('#conv-title').textContent = p.name;
+    $('#messages').innerHTML = '<div class="empty-state">Select a conversation to read its full history.<br/>Each project keeps its own separate history.</div>';
   }
 
   function renderSessions() {
@@ -402,6 +404,23 @@
     }
   });
 
-  /* ---------------- Boot ---------------- */
-  loadProjects();
+  /* ---------------- Boot & deep-linking ---------------- */
+  // Support deep links: ?project=<claudeDir>&session=<sessionId>
+  async function boot() {
+    await loadProjects();
+    const params = new URLSearchParams(location.search);
+    const project = params.get('project');
+    const session = params.get('session');
+    if (project) {
+      const p = state.projects.find((x) => x.claudeDir === project);
+      if (p) {
+        await selectProject(p);
+        if (session) {
+          const s = state.sessions.find((x) => x.id === session);
+          if (s) selectSession(s);
+        }
+      }
+    }
+  }
+  boot();
 })();
