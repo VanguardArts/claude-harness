@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Harness runtime state (config lives in ~/.claude-harness anyway)
+.claude-harness/
+
+# Logs & OS junk
+*.log
+.DS_Store

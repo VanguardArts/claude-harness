@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Harness</title>
+  <link rel="stylesheet" href="/vendor/xterm.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">&#9670; Claude Harness</div>
+    <div class="global-search">
+      <input id="search" type="search" placeholder="Search all conversations… (/)" autocomplete="off" />
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <button id="btn-add-project" class="btn ghost">+ Add project</button>
+  </header>
+
+  <main class="layout">
+    <aside class="pane projects-pane">
+      <div class="pane-title">Projects</div>
+      <div id="projects" class="list"></div>
+    </aside>
+
+    <aside class="pane sessions-pane">
+      <div class="pane-title">Conversations <span id="session-count" class="muted"></span></div>
+      <div class="sessions-actions">
+        <button id="btn-new-session" class="btn small" disabled>New session</button>
+        <button id="btn-continue" class="btn small" disabled>Continue</button>
+      </div>
+      <div id="sessions" class="list"></div>
+    </aside>
+
+    <section class="pane content-pane">
+      <div class="content-tabs">
+        <button class="tab active" data-tab="conversation">Transcript</button>
+        <button class="tab" data-tab="terminal">Terminal</button>
+      </div>
+
+      <div id="conversation" class="tab-panel active">
+        <div id="conv-header" class="conv-header">
+          <div id="conv-title" class="conv-title muted">Select a conversation</div>
+          <div class="conv-actions">
+            <button id="btn-export" class="btn ghost small" disabled>Export .md</button>
+            <button id="btn-resume" class="btn small" disabled>Resume</button>
+            <button id="btn-fork" class="btn ghost small" disabled>Fork</button>
+          </div>
+        </div>
+        <div id="messages" class="messages">
+          <div class="empty-state">Pick a project, then a conversation, to read its full history.<br/>Each project keeps its own separate history.</div>
+        </div>
+      </div>
+
+      <div id="terminal" class="tab-panel">
+        <div class="term-toolbar">
+          <button class="btn small" id="btn-term-shell">Shell</button>
+          <button class="btn small" id="btn-term-new">New Claude</button>
+          <button class="btn small" id="btn-term-resume" disabled>Resume selected</button>
+          <button class="btn small ghost" id="btn-term-continue" disabled>Continue latest</button>
+          <span class="term-hint muted">Interactive terminal (node-pty + xterm)</span>
+        </div>
+        <div id="term"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="add-project-dialog">
+    <form method="dialog" id="add-project-form">
+      <h3>Add a project</h3>
+      <label>Directory (absolute path)
+        <input id="pf-cwd" type="text" placeholder="/home/you/code/my-project" required />
+      </label>
+      <label>Name (optional)
+        <input id="pf-name" type="text" placeholder="My Project" />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="ok" class="btn" id="pf-submit">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="resume-dialog">
+    <form method="dialog" id="resume-form">
+      <h3>Resume conversation</h3>
+      <label>Extra flags (optional)
+        <input id="rf-args" type="text" placeholder="--add-dir ../shared --model claude-sonnet-4-5" />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="ok" class="btn" id="rf-submit">Launch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/vendor/xterm.js"></script>
+  <script src="/vendor/fit.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
