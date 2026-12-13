@@ -1,5 +1,7 @@
 # Claude Harness
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A local, Bionic-style project & session manager for [Claude Code](https://code.claude.com/),
 with **separate, per-project conversation histories**.
 
@@ -73,3 +75,7 @@ Environment variables (all optional):
 - **Fork** adds `--fork-session`, creating a new session ID instead of reusing the original.
 - Long sessions are truncated in the viewer to the most recent ~500 messages (the full file
   is still used for export and for Claude itself).
+
+## License
+
+[MIT](./LICENSE) © 2026 Vanguard Arts SRL
