@@ -25,9 +25,12 @@ Reading a full conversation — markdown, model + token usage, and collapsible t
 
 ![Claude Harness transcript](screenshots/transcript.png)
 
-## Quick start
+## Install
+
+There are no prebuilt installers; it runs from source on Node.js.
 
 ```bash
+git clone https://github.com/VanguardArts/claude-harness.git
 cd claude-harness
 npm install
 npm start          # -> http://127.0.0.1:4123
@@ -86,6 +89,22 @@ Environment variables (all optional):
 - Long sessions are truncated in the viewer to the most recent ~500 messages (the full file
   is still used for export and for Claude itself).
 
+## Uninstall
+
+Stop the server (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and delete the `claude-harness`
+folder. To also remove your registered projects, friendly names, pins and
+renamed titles, delete `~/.claude-harness`.
+
+Your Claude Code conversations live in `~/.claude/` and are not affected. Do
+not delete that folder unless you want to lose them.
+
 ## License
 
-[MIT](./LICENSE) © 2026 Vanguard Arts SRL
+[MIT](LICENSE) © 2026 [Vanguard Arts SRL](https://vanguardarts.vip/).
+
+## Vanguard Arts
+
+Claude Harness is made by **Vanguard Arts SRL**.
+
+- **Website:** https://vanguardarts.vip/
+- **Contact and support:** https://vanguardarts.vip/contact
